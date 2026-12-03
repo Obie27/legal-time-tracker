@@ -1040,7 +1040,7 @@ async function renderUsers() {
     <td>${u.disabled ? '<span class="bad">disabled</span>' : u.must_change_password ? 'must change password' : 'active'}${u.sso_linked ? ' · SSO' : ''}</td>
     <td style="white-space:nowrap">${u.disabled ? `<button class="btn small" data-act="enableUser" data-id="${e(u.id)}">Enable</button>` : `<button class="btn small danger" data-act="disableUser" data-id="${e(u.id)}">Disable</button>`}
       <button class="btn small" data-act="resetUser" data-id="${e(u.id)}" data-name="${e(u.username || u.name)}">Reset password</button></td></tr>`).join('');
-  $('#users').innerHTML = `<div class="card"><h2>Users</h2>${seatMeter(seats_used, seat_limit)}
+  $('#users').innerHTML = `<div class="card"><div class="row"><h2 style="margin:0">Users</h2>${helpBtn('users')}</div>${seatMeter(seats_used, seat_limit)}
     <table><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>${rows}</table></div>
     <form class="card" data-firmform="adduser"><h2>Add a user</h2>
       <p class="muted">They get a one-time password to change at first sign-in. If your firm uses single sign-on, the email must match their work account.</p>
@@ -1051,7 +1051,7 @@ async function renderUsers() {
 
 async function renderSso() {
   const f = await api('GET', '/api/firm/settings');
-  $('#sso').innerHTML = `<form class="card" data-firmform="sso"><h2>Single sign-on</h2>
+  $('#sso').innerHTML = `<form class="card" data-firmform="sso"><div class="row"><h2 style="margin:0">Single sign-on</h2>${helpBtn('sso')}</div>
     <p class="muted">Let people sign in with your firm's own Microsoft or Google account (your own multi-factor rules apply). Register an app in your Microsoft Entra or Google Cloud console with this redirect address, then enter its details here:</p>
     <p><code>${e(location.origin)}/api/sso/callback</code></p>
     <label>Provider</label><select name="provider">${['none', 'microsoft', 'google'].map((p) => `<option value="${p}" ${p === f.sso ? 'selected' : ''}>${p === 'none' ? 'Off' : p === 'microsoft' ? 'Microsoft' : 'Google'}</option>`).join('')}</select>

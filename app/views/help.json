@@ -222,5 +222,26 @@
   "topic": "Reports",
   "q": "How does Debtor ageing know what is paid?",
   "a": "It does not read Xero or a bank. An approved invoice counts as owing until someone presses Mark paid next to it in the Billing tab. Age is counted from the invoice date, because the app records no due date."
+ },
+ {
+  "id": "users",
+  "role": "partner",
+  "topic": "Users and seats",
+  "q": "How do I add and manage users?",
+  "a": "Under Settings > Users, add a person with a name, username and role. They are given a one-time password to pass on to them, and must choose their own password the first time they sign in. Each active user uses one seat; when none are left the Add button is disabled, and your seat limit is set by the platform operator. Disabling someone frees their seat and ends their sessions, but their time logs and audit history stay. Reset password gives a new one-time password, and you can change a user's role from the list."
+ },
+ {
+  "id": "sso",
+  "role": "partner",
+  "topic": "Single sign-on",
+  "q": "How do I set up single sign-on?",
+  "a": "Under Settings > Single sign-on, choose Microsoft or Google. For Microsoft enter your tenant id and the application (client) id and secret from your own Entra app; for Google enter the client id and secret, and optionally your company domain. Sign-in then offers a button for it. People are matched by email address, so each user needs the same email here as in Microsoft or Google; accounts are never created automatically. The secret is stored encrypted and is never shown again."
+ },
+ {
+  "id": "ssoEnforce",
+  "role": "partner",
+  "topic": "Single sign-on",
+  "q": "What does requiring single sign-on do?",
+  "a": "Once on, people can only sign in through Microsoft or Google, not with a password. It can only be switched on after a partner has signed in once with single sign-on, so you cannot lock everyone out by a mistake in the settings. Your multi-factor and conditional-access rules then apply, because they come from your own Microsoft or Google account."
  }
 ]

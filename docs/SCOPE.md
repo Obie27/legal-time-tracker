@@ -1,17 +1,17 @@
 # Legal Time Tracker: Scope One-Pager
 
-**Portfolio MVP · Draft 2026-12-02 · Owner: Jean Oberholzer**
+**Portfolio project · Updated 2026-12-04 · Owner: Jean Oberholzer**
 
 ## Problem
 Fee-earners lose billable time because it is reconstructed from memory at month end. The firm's Schedule of Fees mixes hourly, per-page, flat-fee and prepaid-bundle pricing, so time alone doesn't give you an invoice.
 
 ## Solution
-A timer beside the document viewer. Open a document, pick an activity, start the timer, work. Stopping saves a time log (GUID, fee-earner, client, matter, document, date, duration). A monthly billing run prices the logs by the fee schedule and produces one draft invoice per client, ready for review and approval (Xero sync to follow).
+A timer beside the document viewer. Open a document, pick an activity, start the timer, work. Stopping saves a time log (GUID, fee-earner, client, matter, document, date, duration). A monthly billing run prices the logs by the fee schedule and produces one draft invoice per client, ready for review and approval, then synced one way to the firm's Xero. Many firms share one system, each fully isolated.
 
 ## In scope (MVP)
 | Area | What we build |
 |---|---|
-| **Shared core** | Timer, time-log store, audit trail, pricing rules, billing run, invoices. One codebase; the only fork-specific code is a *document source* adapter. |
+| **Shared core** | Timer, time-log store, audit trail, pricing rules, billing run, invoices. One codebase; the only fork-specific code is a document-source adapter. |
 | **Fork A: own viewer** | Upload PDF or Word (.docx, converted to PDF once with LibreOffice) per matter, view in-browser (PDF.js), timer panel on the right. |
 | **Fork B: DMS-connected** | Same core behind a DMS adapter. **Deferred**: no DMS integration yet; built once a DMS is chosen. |
 | **Timer** | One timer per user. Server-side start time. Idle detection (prompt after 5 min: keep time, or stop at the last activity). Recovery after a closed browser or sleep (stop at last heartbeat, or keep). |
@@ -26,11 +26,11 @@ A timer beside the document viewer. Open a document, pick an activity, start the
 | **Compliance defaults** | Invoice lines show activity and matter reference only (no document titles or free text, to protect privilege). Roles: fee-earner, billing admin, partner. PDF-only uploads, validated server-side. No stack traces to the browser. |
 
 ## Deferred (next)
-- **Reporting**: unbilled WIP, utilisation, realisation, bundle balances.
-- **Xero sync (PHP port)**, then payment status back, credit notes, scheduled sync. **Fork B** DMS adapter, SSO, Sage, log splitting, DOCX viewing.
+- **Reporting**: bundle balances, per-matter value (needs invoice lines linked to a matter).
+- **Xero**: payment status read back (ageing currently relies on a hand-set paid flag), credit notes, scheduled sync. **Fork B** DMS adapter, Sage, log splitting.
 
 ## Out of scope
-Trust accounting, payment collection, client portal, e-signature, multi-firm tenancy.
+Trust accounting, payment collection, client portal, e-signature.
 
 ## Assumptions to confirm with the firm
 1. Rounding up per log (vs nearest minute or 6-minute units).
@@ -46,7 +46,7 @@ Trust accounting, payment collection, client portal, e-signature, multi-firm ten
 - Xero sync was tested against a fake Xero only; South African VAT is unproven.
 
 ## Done when
-A fee-earner can time work on an uploaded PDF, survive an idle break and a closed browser, edit with an audit trail; a billing admin can run a month, override a line, approve invoices, export them and and export them; and the automated tests (pricing, rollback, timer, audit, billing) pass.
+A fee-earner can time work on an uploaded PDF, survive an idle break and a closed browser, edit with an audit trail; a billing admin can run a month, override a line, approve invoices, export them; and the automated tests (pricing, rollback, timer, audit, billing) pass.
 
 ## Stack and status
-PHP 8.2+, MariaDB 10.11, PHPUnit, reversible SQL migrations, reversible migrations with tested rollbacks (the earlier Node prototype is kept in `prototype-node/`). Core, Fork A screens, help, precedent banks, username/password login, multi-tenant firms with an operator console and per-firm single sign-on, Xero invoice sync (fake-tested), reports and a light/dark legal-style theme are built; 105 automated tests plus browser tests (`app/tests/e2e`) pass. Run from `app/`: `php scripts/seed.php`, then `php -S 127.0.0.1:8097 -t public public/index.php`. Fork B is next.
+PHP 8.2+, MariaDB 10.11, PHPUnit, reversible SQL migrations with tested rollbacks (the earlier Node prototype is kept in `prototype-node/`). Core, Fork A screens, help, precedent banks, username/password login, multi-tenant firms with an operator console and per-firm single sign-on, Xero invoice sync (fake-tested), reports and a light/dark legal-style theme are built; 105 automated tests plus browser tests (`app/tests/e2e`) pass. Run from `app/`: `php scripts/seed.php`, then `php -S 127.0.0.1:8097 -t public public/index.php`. Fork B is next.
