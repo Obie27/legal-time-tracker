@@ -1,6 +1,6 @@
 # Legal Time Tracker (PHP)
 
-Portfolio MVP: timer beside a PDF viewer, fee-schedule billing run, invoices. Same stack and conventions as oh accounting ware.
+Portfolio MVP: timer beside a PDF viewer, fee-schedule billing run, invoices. Multi-tenant (many firms, one database), with reports.
 
 ## Commands
 - `composer install`; tests: `./vendor/bin/phpunit` (only ever runs against `legal_time_tracker_test`)
@@ -8,13 +8,13 @@ Portfolio MVP: timer beside a PDF viewer, fee-schedule billing run, invoices. Sa
 - One-off DB/account setup: `scripts/db-setup.sh`; demo data: `php scripts/seed.php` (APP_ENV=local only)
 - Browser e2e: with the server running, `cd tests/e2e && npm install && npm test` (reseeds the demo DB; needs Chrome)
 - Run: `php -S 127.0.0.1:8097 -t public public/index.php` (router script is required, or vendor assets 404)
-- MariaDB 10.11 on port 3308: start via the accounting project's `scripts/mariadb-local.sh`
+- MariaDB 10.11 (local dev uses port 3308; set `DB_PORT` in `.env`). `scripts/db-setup.sh` creates the databases and account.
 
 ## Rules
 - Money is integer cents in code, DECIMAL(12,2) in the DB. Times are UTC in the DB; SAST only for day/month assignment.
 - Pricing reads every rate from `Fees::load()`; never hard-code rates.
 - Login: username + password (`core/Auth.php`), bcrypt, server-side sessions (cookie `ltt_session`, only the SHA-256 is stored; 8 h idle / 7 d max), 5 bad passwords lock 15 min, CSRF header `X-CSRF-Token` on every non-GET. Demo accounts from `seed.php`: `demo_admin` (partner), `demo_billing`, `demo_fee_earner`; password = username + `_password`. Fixed demo credentials: do not deploy; the real plan is Microsoft/Google single sign-on.
-- Xero is not ported yet (Node prototype in ../prototype-node has it).
+- Xero sync is in `modules/Xero/Xero.php` (fake-tested only). The earlier Node prototype in ../prototype-node is kept for reference.
 
 ## Front end
 - `views/app.html` + `views/app.js`: one page, no build step. Assets are served only through the allow-list in `public/index.php` (add new files there, e.g. `/help.json`).

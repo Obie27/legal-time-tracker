@@ -1,6 +1,5 @@
-// One-way sync of approved invoices to ONE Xero organisation. Design follows the Business Dashboard integration
-// (docs/integrations/int-xero-v1.md there): single-use refresh tokens, encrypted token storage, check-before-create,
-// idempotency keys, a totals check, and never editing an invoice that is already in Xero.
+// One-way sync of approved invoices to ONE Xero organisation. Design: single-use refresh tokens, encrypted token
+// storage, check-before-create, idempotency keys, a totals check, and never editing an invoice that is already in Xero.
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
 export const CONSENT_VERSION = 1;

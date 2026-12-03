@@ -20,7 +20,7 @@ A timer beside the document viewer. Open a document, pick an activity, start the
 | **Pricing** | Hourly R1,750 · short drafting under 15 min total per document: R185/page (450 words/page, nearest half page) · R2,000 fixed-fee contracts with a revision counter · hourly after 2 revisions or negotiation, once written notice is recorded · bundle credits with tiers and expiry · non-billable. VAT added at invoice level. **All of this is set on the Fees page** (partner only): rates, per-fee-earner hourly rate, activities and how each is billed, VAT, rounding, bundle tiers. Every change needs a reason and is audited; approved invoices keep their amounts and VAT rate. |
 | **Billing screen** | Per client, per month: priced lines with date and duration, warnings (running timers, unapproved disbursements, missing word counts), line override or write-off with a reason, approve, void, CSV export. The server recomputes all amounts on approval. |
 | **Reports** | Partner and billing admin: unbilled work in progress (valued as billing would), billed per month (billed, paid, outstanding, voided), fee-earner utilisation, client value (invoiced vs time, write-offs, realisation), debtor ageing. Date-range filter, CSV export. "Paid" is marked by hand in Billing; payments are not read from Xero. |
-| **Xero sync** | **Not yet in the PHP app.** Working version exists in the Node prototype (`prototype-node/`); to be ported using the Business Dashboard's PHP Xero classes once you supply your own Xero app credentials. |
+| **Xero sync** | One-way sync of approved invoices to the firm's own Xero organisation (Settings > Xero): single-use refresh tokens, check-before-create, totals check, never edits an invoice already in Xero. Tested against a fake Xero only; South African VAT handling is unproven against a live organisation. |
 | **Help and UX** | Searchable role-aware FAQ with `?` buttons, running timer in the header on every tab (Alt+T), tabs shown by role, "why this price" tooltips, clear void confirmation. |
 | **Precedent banks** | Read-only browsing of a firm's precedent folder in **OneDrive/SharePoint** or **Google Drive**, viewed in the viewer, with time billed to a matter. Confined to one partner-chosen folder per source, audited, never copied, and never shown on invoices. Tested against stub drives only; needs the firm's own Azure app / Google service account. |
 | **Compliance defaults** | Invoice lines show activity and matter reference only (no document titles or free text, to protect privilege). Roles: fee-earner, billing admin, partner. PDF-only uploads, validated server-side. No stack traces to the browser. |
@@ -41,12 +41,12 @@ Trust accounting, payment collection, client portal, e-signature, multi-firm ten
 6. Hourly amounts use exact rate ÷ 60, so 15 min is R437.50, not 15 × R29.17 = R437.55.
 
 ## Risks
-- Demo build has **no real authentication**: the user is picked from a list. Fine for a showcase, never for client data.
+- The demo accounts (`demo_admin` and others) have fixed passwords and exist only when `APP_ENV=local`; the production pre-flight refuses to start with them. Real firms sign in with their own passwords or Microsoft/Google single sign-on.
 - Idle detection only sees activity inside the app window.
-- Xero sync exists only in the Node prototype and was tested against a fake Xero; South African VAT is unproven there.
+- Xero sync was tested against a fake Xero only; South African VAT is unproven.
 
 ## Done when
 A fee-earner can time work on an uploaded PDF, survive an idle break and a closed browser, edit with an audit trail; a billing admin can run a month, override a line, approve invoices, export them and and export them; and the automated tests (pricing, rollback, timer, audit, billing) pass.
 
 ## Stack and status
-PHP 8.2+, MariaDB 10.11, PHPUnit, reversible SQL migrations, same conventions as oh accounting ware (the earlier Node prototype is kept in `prototype-node/`). Core, Fork A screens, help, precedent banks a demo username/password login (`demo_admin`), Xero invoice sync (fake-tested) and a light/dark legal-style theme are built; 69 automated tests plus browser tests (`app/tests/e2e`) pass. Run from `app/`: `php scripts/seed.php`, then `php -S 127.0.0.1:8097 -t public public/index.php`. Reporting and Fork B are next.
+PHP 8.2+, MariaDB 10.11, PHPUnit, reversible SQL migrations, reversible migrations with tested rollbacks (the earlier Node prototype is kept in `prototype-node/`). Core, Fork A screens, help, precedent banks, username/password login, multi-tenant firms with an operator console and per-firm single sign-on, Xero invoice sync (fake-tested), reports and a light/dark legal-style theme are built; 105 automated tests plus browser tests (`app/tests/e2e`) pass. Run from `app/`: `php scripts/seed.php`, then `php -S 127.0.0.1:8097 -t public public/index.php`. Fork B is next.

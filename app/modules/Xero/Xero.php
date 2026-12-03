@@ -13,9 +13,9 @@ use App\Core\Secrets;
 use App\Core\Tenant;
 use App\Core\UserMessageException;
 
-// One-way sync of approved invoices to ONE Xero organisation. Ported from the Node prototype, which followed the
-// Business Dashboard design: single-use refresh tokens, encrypted token storage, check-before-create, idempotency
-// keys, a totals check, and never editing an invoice that is already in Xero.
+// One-way sync of approved invoices to ONE Xero organisation. Ported from the Node prototype. Design: single-use
+// refresh tokens, encrypted token storage, check-before-create, idempotency keys, a totals check, and never editing an
+// invoice that is already in Xero.
 class Xero {
     const CONSENT_VERSION = 1;
     const SCOPE = 'offline_access accounting.contacts accounting.settings accounting.invoices'; // least privilege
