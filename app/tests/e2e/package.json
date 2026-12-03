@@ -1,0 +1,7 @@
+{
+  "name": "legal-time-tracker-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "sh run.sh" },
+  "dependencies": { "puppeteer-core": "^26.0.0" }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform operator</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body class="anon">
+<header>
+  <h1><span class="name">Platform operator</span></h1>
+  <nav></nav>
+  <button id="theme" class="btn" type="button" title="Switch light / dark" aria-label="Switch between light and dark theme">◐</button>
+  <span id="who" class="muted"></span>
+  <button id="logout" class="btn" data-act="logout" style="display:none">Sign out</button>
+</header>
+<div id="loginbox">
+  <form id="loginform" class="card">
+    <h2>Operator sign-in</h2>
+    <label>Username <input name="username" autocomplete="username" required autofocus></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <label>One-time code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required></label>
+    <p id="loginerr" class="bad" role="alert"></p>
+    <button class="btn primary">Sign in</button>
+  </form>
+</div>
+<main id="console" style="display:none">
+  <div class="card"><h2>Firms</h2><div id="firms"></div></div>
+  <form class="card" id="newfirm"><h2>Create a firm</h2>
+    <label>Name</label><input name="name" required minlength="2">
+    <label>Web address name (becomes name.yourdomain)</label><input name="slug" required pattern="[a-z0-9][a-z0-9\-]{0,38}[a-z0-9]">
+    <label>Seats</label><input name="seat_limit" type="number" min="1" max="1000" value="5" required>
+    <label>First partner: name</label><input name="partner_name" required minlength="2">
+    <label>First partner: username</label><input name="partner_username" required pattern="[a-z0-9._\-]{3,60}">
+    <label>First partner: email (for single sign-on)</label><input name="partner_email" type="email">
+    <p><button class="btn primary">Create firm</button></p>
+  </form>
+</main>
+<dialog id="dlg"><form method="dialog" id="dlgform"></form></dialog>
+<div id="toast"></div>
+<script src="/operator.js"></script>
+</body>
+</html>

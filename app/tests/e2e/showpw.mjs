@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+const p = await b.newPage();
+await p.goto((process.env.BASE_URL || 'http://127.0.0.1:8097') + '/');
+await p.waitForSelector('#loginform', { visible: true });
+const type = () => p.$eval('#loginform [name=password]', (x) => x.type);
+const ok = (l, c) => { console.log(c ? 'ok  ' : 'FAIL', l); if (!c) process.exitCode = 1; };
+ok('hidden by default', (await type()) === 'password');
+await p.click('#showpw'); ok('shown when ticked', (await type()) === 'text');
+await p.click('#showpw'); ok('hidden again when unticked', (await type()) === 'password');
+await b.close();

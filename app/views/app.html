@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Time Tracker</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<header>
+  <h1><span class="mark" data-default='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M5 7h14M5 7l-3 7a3.2 3.2 0 0 0 6 0L5 7zM19 7l-3 7a3.2 3.2 0 0 0 6 0l-3-7z"/></svg>'><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M5 7h14M5 7l-3 7a3.2 3.2 0 0 0 6 0L5 7zM19 7l-3 7a3.2 3.2 0 0 0 6 0l-3-7z"/></svg></span><span class="name">Legal Time Tracker</span></h1>
+  <nav>
+    <button data-tab="docs" class="on">Documents</button>
+    <button data-tab="logs">Time logs</button>
+    <button data-tab="billing" id="tab-billing">Billing</button>
+    <button data-tab="reports" id="tab-reports">Reports</button>
+    <button data-tab="settings" id="tab-settings">Settings</button>
+    <button data-tab="help">Help</button>
+  </nav>
+  <button id="topclock" class="btn" data-act="gotoDocs" style="display:none" title="Timer running: go to the timer"></button>
+  <button id="theme" class="btn" type="button" title="Switch light / dark" aria-label="Switch between light and dark theme">◐</button>
+  <span id="who" class="muted"></span>
+  <button id="pwbtn" class="btn" data-act="changePassword" title="Change your password">Password</button>
+  <button id="logout" class="btn" data-act="logout">Sign out</button>
+</header>
+<div id="loginbox" style="display:none">
+  <form id="loginform" class="card">
+    <h2>Sign in</h2>
+    <p class="brandline" id="brandline">Legal Time Tracker</p>
+    <p><a id="ssobtn" class="btn primary" href="/api/sso/start" style="display:none;text-decoration:none;text-align:center;width:100%;box-sizing:border-box"></a></p>
+    <div id="pwfields">
+    <label>Username <input name="username" autocomplete="username" required autofocus></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="showpw"> Show password</label>
+    </div>
+    <p id="loginerr" class="bad" role="alert"></p>
+    <button class="btn primary">Sign in</button>
+    <p class="muted" id="demohint" style="font-size:12px">Demo: <code>demo_admin</code> / <code>demo_admin_password</code> (partner). Also <code>demo_billing</code> and <code>demo_fee_earner</code>, password is the username plus <code>_password</code>.</p>
+  </form>
+</div>
+<main>
+  <section id="docs" class="on">
+    <div class="docs-grid">
+      <div class="panel" id="doclist"></div>
+      <div class="panel" id="viewer"><p class="muted">Select a document.</p></div>
+      <div class="panel" id="timerpanel"></div>
+    </div>
+  </section>
+  <section id="logs"></section>
+  <section id="billing"></section>
+  <section id="reports"></section>
+  <section id="settings">
+    <div class="chips"><button class="btn small on" data-act="sub" data-sub="setup">Setup</button><button class="btn small" data-act="sub" data-sub="fees">Fees</button><button class="btn small" data-act="sub" data-sub="precedents">Precedents</button><button class="btn small" data-act="sub" data-sub="xero">Xero</button><button class="btn small" data-act="sub" data-sub="users" data-partner>Users</button><button class="btn small" data-act="sub" data-sub="sso" data-partner>Single sign-on</button><button class="btn small" data-act="sub" data-sub="firm" data-partner>Firm</button></div>
+    <div id="setup"></div><div id="fees" style="display:none"></div><div id="precedents" style="display:none"></div><div id="xero" style="display:none"></div><div id="users" style="display:none"></div><div id="sso" style="display:none"></div><div id="firm" style="display:none"></div>
+  </section>
+  <section id="help"></section>
+</main>
+<footer>Privileged &amp; confidential · Portfolio demo with invented data</footer>
+<dialog id="dlg"><form method="dialog" id="dlgform"></form></dialog>
+<div id="toast"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

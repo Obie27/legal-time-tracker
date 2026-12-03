@@ -1,0 +1,226 @@
+[
+ {
+  "id": "timer",
+  "role": "all",
+  "topic": "Timer",
+  "q": "How does the timer work?",
+  "a": "Pick a matter and an activity, then press Start. The server records the start time, so the clock stays right even if you close the browser. The red clock in the top bar shows a running timer on every tab. Press Stop and save when you finish."
+ },
+ {
+  "id": "idle",
+  "role": "all",
+  "topic": "Timer",
+  "q": "What is the idle prompt?",
+  "a": "After 5 minutes with no mouse or keyboard activity in the app, you are asked whether to keep the time or stop at your last activity. Activity in other apps is not seen, so a long task elsewhere will trigger it: choose Keep."
+ },
+ {
+  "id": "closed",
+  "role": "all",
+  "topic": "Timer",
+  "q": "What if I close the browser or my laptop sleeps?",
+  "a": "When you come back you are offered two choices: stop the timer at the last time the app saw you, or keep the time running."
+ },
+ {
+  "id": "oneTimer",
+  "role": "all",
+  "topic": "Timer",
+  "q": "Can I run two timers?",
+  "a": "No. You have one running timer at a time. Starting work on another matter means stopping the first."
+ },
+ {
+  "id": "words",
+  "role": "all",
+  "topic": "Timer",
+  "q": "Why does it ask for a word count?",
+  "a": "Short drafting (under {{short_limit}} minutes in total on one document) is billed per page at {{page}}, using 450 words per page. The word count tells us the pages. Once total time on the document reaches {{short_limit}} minutes it is billed hourly instead."
+ },
+ {
+  "id": "rounding",
+  "role": "all",
+  "topic": "Time logs",
+  "q": "How is time rounded?",
+  "a": "Each log is rounded up to the next whole minute (a partner can change this under Settings > Fees). Hourly amounts use the exact rate divided by 60, so 15 minutes at {{hourly}} per hour is a quarter of that, not 15 times the rounded per-minute rate."
+ },
+ {
+  "id": "edit",
+  "role": "all",
+  "topic": "Time logs",
+  "q": "How do I fix a wrong log?",
+  "a": "Open Time logs and use Edit or Void. A reason is always required, and every change is kept in the audit trail with the old and new values. Use Add manual time for time you forgot to log."
+ },
+ {
+  "id": "locked",
+  "role": "all",
+  "topic": "Time logs",
+  "q": "Why is a log locked?",
+  "a": "It is on an approved invoice. Ask a billing admin to void the invoice; the logs are then released and can be edited."
+ },
+ {
+  "id": "notes",
+  "role": "all",
+  "topic": "Time logs",
+  "q": "Will my note appear on the invoice?",
+  "a": "No. Notes are internal. Invoice lines show only the activity and the matter reference, to protect client privilege."
+ },
+ {
+  "id": "flat",
+  "role": "all",
+  "topic": "Pricing",
+  "q": "How do fixed-fee contracts work?",
+  "a": "A standard contract is {{flat}} including {{rounds}} revision rounds. Time on it is recorded but not billed hourly. After the included rounds, or on negotiation, it moves to hourly once the written notice to the client is recorded."
+ },
+ {
+  "id": "bundles",
+  "role": "office",
+  "topic": "Pricing",
+  "q": "How do contract bundles work?",
+  "a": "A bundle is prepaid at a tier price with an expiry. Contracts draw credits from it. Unused credits lapse at expiry. Bundle prepayments may fall under trust-account rules: confirm with your compliance lead."
+ },
+ {
+  "id": "vat",
+  "role": "all",
+  "topic": "Pricing",
+  "q": "Is VAT included?",
+  "a": "Fees are ex-VAT. VAT of {{vat}} is added at invoice level. An approved invoice keeps the VAT rate it was created with."
+ },
+ {
+  "id": "run",
+  "role": "office",
+  "topic": "Billing",
+  "q": "How do I run a month?",
+  "a": "Open Billing, choose the month, and review each client card. Fix any warnings (running timers, unapproved disbursements, missing word counts), then Approve. Prices are recalculated by the server on approval."
+ },
+ {
+  "id": "flag",
+  "role": "office",
+  "topic": "Billing",
+  "q": "What is a flagged line?",
+  "a": "A line the system cannot price safely, for example a missing word count. Flagged lines block approval until fixed."
+ },
+ {
+  "id": "override",
+  "role": "office",
+  "topic": "Billing",
+  "q": "Override or write-off?",
+  "a": "Both need a reason and are audited. Exclude a line to leave it off this invoice, or set an amount to charge a different figure for it."
+ },
+ {
+  "id": "void",
+  "role": "office",
+  "topic": "Billing",
+  "q": "What does voiding an invoice do?",
+  "a": "The invoice is cancelled and its time, contracts, bundles and disbursements are released so they can be billed again. Xero is not connected yet."
+ },
+ {
+  "id": "disb",
+  "role": "office",
+  "topic": "Billing",
+  "q": "How do disbursements work?",
+  "a": "Record them under Settings > Setup. They are billed at cost, and only once the client's approval is recorded."
+ },
+ {
+  "id": "fees",
+  "role": "partner",
+  "topic": "Fees",
+  "q": "Who can change fees?",
+  "a": "Only a partner, under Settings > Fees. Every change needs a reason and is kept in the fee history. Changes apply to the next billing run; approved invoices keep their amounts."
+ },
+ {
+  "id": "rates",
+  "role": "partner",
+  "topic": "Fees",
+  "q": "Can fee-earners have different hourly rates?",
+  "a": "Yes. Set a personal rate in the Fee-earner hourly rates table. The default rate applies to everyone else."
+ },
+ {
+  "id": "roles",
+  "role": "all",
+  "topic": "Accounts and roles",
+  "q": "What can each role do?",
+  "a": "Fee-earners time work and manage their own logs. Billing admins also run billing and set up clients, matters and documents. Partners can also change fees."
+ },
+ {
+  "id": "signin",
+  "role": "all",
+  "topic": "Accounts and roles",
+  "q": "How do I sign in, and what if I forget my password?",
+  "a": "Sign in with your username and password. After 5 wrong passwords the account is locked for 15 minutes. Sessions end after 8 idle hours. This demo build has fixed demo accounts and no password reset; it must not be used with real client data until single sign-on is added."
+ },
+ {
+  "id": "xero",
+  "role": "office",
+  "topic": "Accounts and roles",
+  "q": "Does it connect to Xero?",
+  "a": "Yes, one way. A partner connects one Xero organisation under Settings > Xero (after recording the POPIA acknowledgement), maps a sales account and a VAT rate, then office staff send approved invoices. Invoices already in Xero are never changed from here, so if you void one here, void it in Xero by hand. CSV export still works."
+ },
+ {
+  "id": "precedents",
+  "role": "all",
+  "topic": "Precedents",
+  "q": "What are precedent banks?",
+  "a": "Your firm's template contracts, clauses and letters, kept in OneDrive, SharePoint or Google Drive. Pick the source at the top of the Documents panel, browse the folder and open a file in the viewer. It is read-only: nothing is copied or changed. Start the timer, choose the matter to bill, and the log records which precedent you worked from."
+ },
+ {
+  "id": "precPreview",
+  "role": "all",
+  "topic": "Precedents",
+  "q": "Why can't I preview a precedent?",
+  "a": "Microsoft 365: PDF, Word, Excel, PowerPoint and text files can be previewed. Google Drive: PDF, Word (.docx) and Google Docs, Sheets and Slides. Excel and PowerPoint files stored in Google Drive cannot be previewed there: save them as Google Sheets/Slides or PDF."
+ },
+ {
+  "id": "precBill",
+  "role": "all",
+  "topic": "Precedents",
+  "q": "Does the precedent name appear on the invoice?",
+  "a": "No. Invoice lines show only the activity and the matter reference. The precedent is recorded on the time log for your own records."
+ },
+ {
+  "id": "precSetup",
+  "role": "partner",
+  "topic": "Precedents",
+  "q": "How do I connect a precedent bank?",
+  "a": "Under Settings > Precedents, paste the folder link and give a reason. For Google Drive, first share the folder with the service account email shown there. For Microsoft, an administrator must grant the app access to the site once. Everything outside that folder stays unreachable."
+ },
+ {
+  "id": "uploadWord",
+  "role": "office",
+  "topic": "Setup",
+  "q": "Can I upload Word files?",
+  "a": "Yes. Upload a .docx and it is converted to a PDF once, at upload, so it looks the same for everyone. Only .docx is accepted (not older .doc): if conversion fails, save the file as a PDF and upload that."
+ },
+ {
+  "id": "rep-wip",
+  "role": "office",
+  "topic": "Reports",
+  "q": "What does Unbilled work show?",
+  "a": "Everything not yet on an invoice, per client and matter, valued as the billing run would value it today (ex VAT), with the oldest entry and how many days old it is. \"Needs attention\" counts lines billing would stop on, such as a short-drafting log with no word count. Disbursements still waiting for client approval are left out."
+ },
+ {
+  "id": "rep-billed",
+  "role": "office",
+  "topic": "Reports",
+  "q": "What does Billed per month show?",
+  "a": "Approved invoices by billing period: number, amount ex VAT, VAT and total, how much is marked paid, and what is outstanding. Voided invoices are listed apart and are not counted as billed. Choose the months with the From and To boxes."
+ },
+ {
+  "id": "rep-util",
+  "role": "office",
+  "topic": "Reports",
+  "q": "How is utilisation worked out?",
+  "a": "Per person, the time logged in the months you choose, split into billable (any activity not set to not billed, including work under a fixed fee), not billable, already billed and not yet billed. The percentage is billable time as a share of time logged. The app does not know anyone's working hours, so it cannot compare against capacity."
+ },
+ {
+  "id": "rep-value",
+  "role": "office",
+  "topic": "Reports",
+  "q": "What does Client value show?",
+  "a": "Per client: time logged against what was invoiced for the same billing months, what was written off when approving, realisation (invoiced as a share of invoiced plus written off) and the invoiced amount per billable hour. Invoices belong to a client, not a matter, so there is no per-matter split. Costs are not recorded, so this is value, not profit."
+ },
+ {
+  "id": "rep-ageing",
+  "role": "office",
+  "topic": "Reports",
+  "q": "How does Debtor ageing know what is paid?",
+  "a": "It does not read Xero or a bank. An approved invoice counts as owing until someone presses Mark paid next to it in the Billing tab. Age is counted from the invoice date, because the app records no due date."
+ }
+]

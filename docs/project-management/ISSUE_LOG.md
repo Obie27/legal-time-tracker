@@ -1,0 +1,21 @@
+# Issue Log: Legal Time Tracker
+
+| ID | Date | Issue | Root cause | Fix | Severity |
+|---|---|---|---|---|---|
+| I1 | 2026-12-02 | Zero-second log (idle stop at the moment of start) appeared as an R0 line on the billing screen | Preview included logs with no duration | Preview skips logs of 0 seconds; test added | Low |
+| I2 | 2026-12-02 | Earlier plan quoted 15 min = R437.55 | Used the schedule's rounded R29.17/min; billing uses exact rate ÷ 60 (R437.50) | Documented in SCOPE.md assumption 6 | Low |
+| I3 | 2026-12-02 | PDF viewer assets (`/vendor/*.mjs`) returned 404 under `php -S` | Without a router script PHP's built-in server treats missing static-looking paths as file misses; `.mjs` also lacked routing | Renamed to `.js`, server started with `public/index.php` as router; documented in CLAUDE.md | Low |
+| I4 | 2026-12-02 | Test DB password was echoed to the terminal by a shell error | zsh error output during setup | Password rotated immediately; `.env` updated. Local dev DB only, no data exposure | Low |
+| I5 | 2026-12-02 | Fees tab failed with "renderFees is not defined" in the PHP app | Removing the Xero code from app.js also deleted `renderFees` and its helpers (`activityRow`, `tierRow`, `feeChangeSummary`), which followed it | Restored from the Node prototype; all tabs now checked in the browser for all three roles | Medium |
+| I6 | 2026-12-02 | First all-tabs browser check only covered one role | Script selected the first `select` (activity picker), not `#user` | Script fixed; re-run clean for partner, billing admin and fee-earner. Noted in CLAUDE.md | Low |
+| I7 | 2026-12-02 | `/favicon.ico` returned 404 and logged a console error | No handler | Returns 204 | Low |
+| I8 | 2026-12-02 | Precedent connection failed with a PHP deprecation error | `curl_close()` is deprecated in PHP 8.5 and the app's error handler turns warnings into exceptions | Removed the call (a no-op since PHP 8.0) | Low |
+| I9 | 2026-12-02 | e2e run left the demo DB half reset and left stub servers running | `reseed` rolled back a fixed 7 migrations (there were 8) and the cleanup killed a subshell instead of the server | Reseed now rolls back one per migration file; cleanup kills the servers by command | Low |
+| I10 | 2026-12-03 | Help entry "rounding" hard-coded R437.50, which goes stale if the hourly rate changes | FAQ prose typed a figure that derives from the Fees setting | Reworded to "a quarter of that"; `HelpTest` now rejects hard-coded rand amounts | Low |
+| I11 | 2026-12-03 | `GET /api/users` was public and any `X-User-Id` header was accepted as that person | Demo auth | Replaced by sessions; the list endpoint is gone | High (demo only) |
+| I12 | 2026-12-04 | Found during the multi-tenant build, before any second firm existed: a firm-supplied Google key file could set `token_uri`, so the server would POST a signed token request to any address | Per-firm credentials turn a file the operator trusted into input from a firm | Key `token_uri` ignored; fixed Google address (or `GOOGLE_TOKEN_URL` for tests) | High (prevented) |
+| I13 | 2026-12-04 | e2e "both connected" failed and a dialog covered the page | The new "Remove credentials" button carries `data-provider` too, so the old selector `[data-provider=microsoft]` clicked it | Selector now `[data-act=savePrecRoot][data-provider=...]` | Low |
+| I14 | 2026-12-04 | Xero callback could not work on firm addresses | The callback lands on one registered address, but the session cookie belongs to the firm's own host | Callback is public and finds the firm from the one-use state; redirects back to the firm's address | Medium (prevented) |
+
+| I15 | 2026-12-04 | The operator console sign-in form never showed | The shared stylesheet hides `#loginbox` unless `body` has the `anon` class, and the operator page never set it. Found by the multitenant e2e | `operator.js` now sets/clears `anon` (and the page starts as `anon`) | Medium (found before use) |
+| I16 | 2026-12-04 | Multitenant e2e picked the wrong text as the one-time password and hung on the last step | The dialog has two `<code>` elements (address, password); the operator tab was in the background | Test reads the last `<code>` and brings the operator tab to the front | Low |
