@@ -1,5 +1,5 @@
 <?php
-// Demo data for the showcase: invented people, clients and generated PDFs. Dev only; skips if users already exist.
+// Demo data for the showcase: invented people, clients and generated PDFs. Dev or DEMO_INSTANCE=1 only; skips if users already exist.
 // Usage: php scripts/seed.php
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -10,7 +10,7 @@ use App\Core\Tenant;
 use App\Core\Uuid;
 
 Env::load(__DIR__ . '/../.env');
-if (Env::get('APP_ENV') !== 'local') {
+if (Env::get('APP_ENV') !== 'local' && Env::get('DEMO_INSTANCE') !== '1') {
     fwrite(STDERR, "Demo data is for local development only.\n");
     exit(1);
 }

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Legal Time Tracker: marketing videos</title>
+<style>
+html,body{margin:0;background:#0e1522;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;color:#e8e6df;font:28px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:radial-gradient(1400px 700px at 70% -10%,#1b2a48 0%,transparent 70%),#0e1522}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.scene{position:absolute;inset:0;opacity:0}
+.kicker{position:absolute;left:120px;top:300px;width:640px;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#c9a56a}
+.head{position:absolute;left:120px;top:350px;width:660px;font-size:68px;line-height:1.08;font-weight:600;letter-spacing:-.01em}
+.sub{position:absolute;left:120px;top:620px;width:620px;font-size:30px;color:#9aa3b5}
+.rule{position:absolute;left:120px;top:590px;width:90px;height:3px;background:#c9a56a}
+.shot{position:absolute;left:860px;top:150px;width:960px;height:560px;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -20px #000c,0 0 0 1px #ffffff1a}
+.shot img{position:absolute;left:0;top:0;width:960px;height:auto;transform-origin:20% 15%}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card .mark{width:96px;height:96px;color:#c9a56a;margin-bottom:28px}
+.card h1{margin:0 0 18px;font-size:96px;font-weight:600;letter-spacing:-.015em}
+.card p{margin:0;font-size:36px;color:#9aa3b5;max-width:1300px}
+.card .url{margin-top:44px;font-size:44px;color:#c9a56a;letter-spacing:.02em}
+.card .brand{margin-top:70px;font-size:22px;letter-spacing:.24em;text-transform:uppercase;color:#9aa3b5}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:#c9a56a}
+</style></head><body>
+<div id="stage"></div>
+<script>
+const SHOT = (n) => `../screenshots/${n}.png`;
+const MARK = '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7 20h10M5 7h14M5 7l-3 7a3.2 3.2 0 0 0 6 0L5 7zM19 7l-3 7a3.2 3.2 0 0 0 6 0l-3-7z"/></svg>';
+const URL_ = 'timetracker.oberholzerhaus.com';
+const VIDEOS = {
+  1: { name: 'timer-to-invoice', scenes: [
+    { card: true, d: 3.5, title: 'From timer to invoice', text: 'Time is recorded as the work happens, then priced by the firm’s own fee schedule.' },
+    { d: 5, img: '01-documents-and-timer', kick: 'Record', head: 'Start a timer beside the document.', sub: 'The clock lives on the server, so it stays right if the browser closes.' },
+    { d: 4.5, img: '02-time-logs', kick: 'Review', head: 'Every minute is on the record.', sub: 'Edits need a reason and are audited with before and after values.' },
+    { d: 5.5, img: '03-billing-run', kick: 'Bill', head: 'Priced line by line, with the reason.', sub: 'Hourly, per page, fixed fee and prepaid bundles. Approve per client.' },
+    { d: 4.5, img: '11-billing-light-theme', kick: 'Everywhere', head: 'Light or dark, at your desk or on the go.', sub: 'Built for the people who actually bill time.' },
+    { card: true, d: 4, title: 'Legal Time Tracker', text: 'Try the live demo with invented data.', url: URL_ } ] },
+  2: { name: 'many-firms-one-system', scenes: [
+    { card: true, d: 3.5, title: 'Many firms, one system', text: 'Every firm’s data stays its own.' },
+    { d: 5, img: '09-users-and-seats', kick: 'Each firm', head: 'Its own address, users and seat limit.', sub: 'A partner adds people and sees seats used at a glance.' },
+    { d: 5, img: '10-firm-settings', kick: 'Configurable', head: 'Rates are settings, not code.', sub: 'Each firm sets its own fees, branding and connections.' },
+    { d: 5, img: '12-operator-console', kick: 'The operator', head: 'Counts, never documents.', sub: 'The platform operator creates firms and sets limits, with a password and a one-time code.' },
+    { d: 4.5, img: '03-billing-run', kick: 'Proven', head: 'Every query says which firm it is for.', sub: 'A test fails the build if one forgets.' },
+    { card: true, d: 4, title: 'Legal Time Tracker', text: 'Multi-tenant by design. Source on GitHub.', url: URL_ } ] },
+  3: { name: 'five-reports', scenes: [
+    { card: true, d: 3, title: 'Five reports a partner needs', text: 'Each with a date range and CSV export.' },
+    { d: 4, img: '04-report-unbilled-work', kick: 'Unbilled work', head: 'What is waiting to be billed.', sub: 'Valued exactly as the billing run would value it.' },
+    { d: 4, img: '05-report-billed-per-month', kick: 'Billed per month', head: 'Billed, paid and outstanding.', sub: 'Voided invoices shown separately.' },
+    { d: 4, img: '06-report-utilisation', kick: 'Utilisation', head: 'Billable time, per person.', sub: 'Billable and non-billable, side by side.' },
+    { d: 4, img: '07-report-client-value', kick: 'Client value', head: 'Time against what was invoiced.', sub: 'Write-offs and realisation per client.' },
+    { d: 4, img: '08-report-debtor-ageing', kick: 'Debtor ageing', head: 'Who owes what, and for how long.', sub: '30, 60, 90 and over 90 days.' },
+    { card: true, d: 4, title: 'Legal Time Tracker', text: 'Try the live demo with invented data.', url: URL_ } ] },
+};
+const q = new URLSearchParams(location.search);
+const V = VIDEOS[q.get('v') || 1];
+const stage = document.getElementById('stage');
+let at = 0;
+V.scenes.forEach((s) => {
+  s.start = at; at += s.d;
+  const el = document.createElement('div'); el.className = 'scene' + (s.card ? ' card' : '');
+  el.innerHTML = s.card
+    ? `${MARK}<h1 class="serif">${s.title}</h1><p>${s.text}</p>${s.url ? `<div class="url">${s.url}</div>` : ''}<div class="brand">Oberholzer Haus</div>`
+    : `<div class="kicker">${s.kick}</div><div class="head serif">${s.head}</div><div class="rule"></div><div class="sub">${s.sub}</div><div class="shot"><img src="${SHOT(s.img)}"></div>`;
+  stage.appendChild(el); s.el = el;
+});
+const bar = document.createElement('div'); bar.className = 'bar'; stage.appendChild(bar);
+const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+window.TOTAL = at;
+window.seek = (t) => {
+  for (const s of V.scenes) {
+    const l = t - s.start; const el = s.el;
+    if (l < 0 || l > s.d) { el.style.opacity = 0; continue; }
+    el.style.opacity = Math.min(ease(l / 0.5), ease((s.d - l) / 0.5));
+    if (s.card) { el.style.transform = `scale(${1 + 0.03 * l / s.d})`; continue; }
+    const kids = el.children; // kicker, head, rule, sub, shot
+    [[0, 0.05], [1, 0.15], [2, 0.3], [3, 0.4]].forEach(([i, delay]) => {
+      const p = ease((l - delay) / 0.7); kids[i].style.opacity = p; kids[i].style.transform = `translateY(${(1 - p) * 26}px)`;
+    });
+    const p = ease((l - 0.1) / 0.9); const shot = kids[4];
+    shot.style.opacity = p; shot.style.transform = `translateX(${(1 - p) * 60}px)`;
+    shot.firstChild.style.transform = `scale(${1 + 0.05 * l / s.d})`;
+  }
+  bar.style.width = (1920 * t / at) + 'px';
+};
+window.seek(0);
+</script></body></html>

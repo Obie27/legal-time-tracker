@@ -4,6 +4,8 @@ A multi-firm time-tracking and billing system for law firms. A fee-earner opens 
 
 Built with plain PHP, MariaDB and vanilla JavaScript (no framework, no build step). All data in the screenshots is invented.
 
+**Live demo:** https://timetracker.oberholzerhaus.com (invented data, resets every night; the sign-in details are shown on the page).
+
 ![Timer beside the document viewer](docs/screenshots/01-documents-and-timer.png)
 
 ## Why it exists
@@ -119,6 +121,8 @@ cd tests/e2e && npm install && sh run.sh   # browser tests; needs Chrome; reseed
 - [Multi-tenant design and build status](docs/MULTI_TENANT_SCOPE.md)
 - [Operations runbook](docs/OPERATIONS.md): hosting, backups, monitoring, incident steps
 - [Penetration-test brief](docs/PENTEST_BRIEF.md)
+- [Deploying the public demo on cPanel](docs/DEPLOY_DEMO.md)
+- Marketing videos: `node app/tests/e2e/make-video.mjs 1|2|3` renders them from [docs/marketing/video.html](docs/marketing/video.html)
 - [Risk register](docs/project-management/RISK_REGISTER.md) and [issue log](docs/project-management/ISSUE_LOG.md)
 
 ## Status

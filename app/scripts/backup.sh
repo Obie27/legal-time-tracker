@@ -9,7 +9,7 @@ DUMP="${MYSQLDUMP_PATH:-$B/mariadb-dump}"
 mkdir -p storage/backups
 umask 077
 OUT="storage/backups/${DB_NAME}-$(date +%Y%m%d-%H%M%S).sql"
-MYSQL_PWD="$DB_PASS" "$DUMP" -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" --single-transaction --routines "$DB_NAME" > "$OUT"
+MYSQL_PWD="$DB_PASS" "$DUMP" --no-defaults -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" --single-transaction --routines "$DB_NAME" > "$OUT" || { rm -f "$OUT"; echo "dump failed" >&2; exit 1; }
 [ -s "$OUT" ] || { echo "backup is empty: $OUT" >&2; rm -f "$OUT"; exit 1; }
 ls -1t storage/backups/*.sql | tail -n +15 | xargs -r rm -f
 echo "backup written: $OUT ($(wc -c < "$OUT") bytes)"

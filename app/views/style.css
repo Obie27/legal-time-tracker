@@ -89,8 +89,30 @@ body:not(.anon) #loginbox { display:none !important; }
 header #theme { margin-left:auto; }
 header nav + #topclock, header #topclock + #who { margin-left:0; }
 #who { margin-left:8px; }
+/* Polish: depth, motion, tables, file input */
+body { background:radial-gradient(1200px 420px at 50% -120px, var(--sel), transparent 70%), var(--bg); }
+.panel, .card, table, dialog, details { border-radius:8px; box-shadow:0 1px 2px #0000000d, 0 6px 18px -10px #0000003a; }
+.card { border-top-width:3px; }
+table { border-radius:8px; overflow:hidden; border-collapse:separate; border-spacing:0; }
+tbody tr { transition:background .12s; } tbody tr:hover { background:var(--th); }
+tbody tr:last-child td { border-bottom:0; }
+button.btn, nav button, .doc, input, select, textarea { transition:border-color .12s, background .12s, color .12s, box-shadow .12s, transform .06s; }
+button.btn { border-radius:6px; } button.btn:active:not(:disabled) { transform:translateY(1px); }
+button.btn.primary { box-shadow:0 1px 0 #ffffff22 inset, 0 2px 6px -2px #0006; }
+button.btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
+input, select, textarea { border-radius:6px; }
+input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+input[type=file]::file-selector-button { font:inherit; margin-right:10px; padding:4px 12px; border:1px solid var(--line); border-radius:5px; background:var(--th); color:var(--ink); cursor:pointer; }
+input[type=file]::file-selector-button:hover { border-color:var(--accent); }
+.badge { border-radius:999px; padding:2px 9px; }
+.doc { border-radius:0 6px 6px 0; }
+#clock { font-size:44px; letter-spacing:.02em; }
+header { box-shadow:0 2px 14px -6px #0008; }
+.panel::-webkit-scrollbar, #viewer::-webkit-scrollbar { width:10px; } .panel::-webkit-scrollbar-thumb, #viewer::-webkit-scrollbar-thumb { background:var(--line); border-radius:6px; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 @media (max-width: 900px) { .docs-grid { grid-template-columns:1fr; height:auto; } header { flex-wrap:wrap; } main { padding:14px; } }
 @media print {
   :root, :root[data-theme="dark"] { --bg:#fff; --surface:#fff; --ink:#000; --muted:#333; --line:#999; --th:#eee; }
   header, nav, .btn, #toast, #topclock, footer { display:none !important; } body { background:#fff; } dialog { border:0; width:100%; }
 }
+#demobar { background:var(--warn-bg); border-bottom:1px solid var(--warn-line); color:var(--ink); text-align:center; padding:6px 12px; font-size:12px; }

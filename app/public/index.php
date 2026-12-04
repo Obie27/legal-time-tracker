@@ -74,7 +74,12 @@ if ($method === 'GET' && isset($operatorAssets[$path]) && Host::isOperator()) {
 }
 if ($method === 'GET' && isset($assets[$path])) {
     header('Content-Type: ' . $assets[$path][1]);
-    readfile(__DIR__ . '/../views/' . $assets[$path][0]);
+    $page = (string) file_get_contents(__DIR__ . '/../views/' . $assets[$path][0]);
+    if ($path === '/' && Env::get('DEMO_INSTANCE') === '1') {
+        $bar = '<div id="demobar">Public demo with invented data, reset every night. Sign in as <b>demo_admin</b> (partner), <b>demo_billing</b> or <b>demo_fee_earner</b>; the password is the username followed by <b>_password</b>.</div>';
+        $page = str_replace('<body>', '<body>' . $bar, $page);
+    }
+    echo $page;
     exit;
 }
 

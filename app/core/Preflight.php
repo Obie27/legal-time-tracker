@@ -17,6 +17,8 @@ class Preflight {
 
     public static function problems(): array {
         $p = [];
+        // A public portfolio demo (DEMO_INSTANCE=1) holds only invented data and has no operator; every other check still applies.
+        $demo = Env::get('DEMO_INSTANCE') === '1';
         $url = (string) Env::get('APP_URL', '');
         if (!str_starts_with($url, 'https://')) $p[] = 'APP_URL must start with https://';
         if (!Env::get('APP_DOMAIN')) $p[] = 'APP_DOMAIN is not set (firms are reached at <name>.APP_DOMAIN)';
@@ -25,10 +27,10 @@ class Preflight {
         if (Env::get('DEFAULT_FIRM_SLUG')) $p[] = 'DEFAULT_FIRM_SLUG must not be set on a real server';
         try {
             $pdo = Db::pdo();
-            if ($pdo->query("SELECT COUNT(*) FROM `user` WHERE username LIKE 'demo\\_%'")->fetchColumn() > 0) { // firm-scope-ok: server-wide check
+            if (!$demo && $pdo->query("SELECT COUNT(*) FROM `user` WHERE username LIKE 'demo\\_%'")->fetchColumn() > 0) { // firm-scope-ok: server-wide check
                 $p[] = 'Demo accounts (demo_*) exist: use a database without demo data';
             }
-            if ((int) $pdo->query('SELECT COUNT(*) FROM operator')->fetchColumn() === 0) {
+            if (!$demo && (int) $pdo->query('SELECT COUNT(*) FROM operator')->fetchColumn() === 0) {
                 $p[] = 'No platform operator exists: run scripts/operator-create.php';
             }
             if ((new Migrator(__DIR__ . '/../database/migrations', $pdo))->pending()) {
@@ -41,6 +43,7 @@ class Preflight {
             $p[] = 'Word conversion is not sandboxed: set CONVERT_DOCKER_IMAGE (or CONVERT_UNSANDBOXED_OK=1 to accept the risk)';
         }
         $backups = glob((Env::get('STORAGE_PATH') ?: __DIR__ . '/../storage') . '/backups/*.sql') ?: [];
+        $backups = array_filter($backups, fn($f) => filesize($f) > 0); // an empty file is a failed dump, not a backup
         $newest = $backups ? max(array_map('filemtime', $backups)) : 0;
         if (time() - $newest > 26 * 3600) $p[] = 'No database backup from the last 26 hours';
         return $p;
